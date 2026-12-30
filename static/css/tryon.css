@@ -1,0 +1,76 @@
+/* Customer virtual try-on and shopping-bag extension */
+.tryon-promo{display:grid;grid-template-columns:1.4fr minmax(180px,.7fr);align-items:center;gap:22px;overflow:hidden;background:linear-gradient(115deg,#ede6d7,#f7f4ec);border:1px solid #e3d9c5;border-radius:12px;margin-bottom:19px;min-height:220px;padding:25px;box-shadow:var(--shadow)}
+.tryon-promo h2{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:6px 0 10px}
+.tryon-promo p{color:#556359;max-width:480px;margin-bottom:16px}
+.tryon-promo .primary{display:inline-flex;align-items:center;gap:8px}
+.tryon-promo-note{display:block;font-size:12px;color:#677165;margin-top:10px}
+.tryon-promo-visual{position:relative;display:flex;align-items:center;justify-content:center;height:175px;min-width:170px}
+.tryon-promo-frame{position:absolute;left:12%;width:49%;height:150px;border:5px solid #fffdf5;box-shadow:0 6px 19px #24332a33;transform:rotate(-8deg);border-radius:5px;overflow:hidden}
+.tryon-promo-frame.alt{left:44%;top:16px;transform:rotate(8deg);z-index:0}
+.tryon-promo-frame:first-child{z-index:1}
+.tryon-promo-frame .photo{height:100%;aspect-ratio:auto}
+.tryon-promo-frame span{position:absolute;left:4px;bottom:6px;padding:3px 8px;font-size:10px;background:#284638;color:#fff;border-radius:4px}
+.tryon-empty{max-width:780px;margin:25px auto;text-align:center;padding:60px 28px;display:flex;align-items:center;flex-direction:column;gap:16px}
+.tryon-empty>.icon{width:56px;height:56px;color:var(--gold)}
+.tryon-empty h2{font-size:38px}
+.tryon-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,0.85fr);gap:20px;align-items:start}
+.tryon-stage-panel{padding:22px;display:flex;flex-direction:column;gap:14px}
+.tryon-stage-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tryon-stage-head h3{font-size:19px;margin:4px 0 0}
+.tryon-mode{font-size:12px;font-weight:700;white-space:nowrap;padding:5px 10px;border-radius:99px;background:#f0e7d5;color:#826c40}
+.tryon-stage{position:relative;display:flex;justify-content:center;align-items:center;width:100%;min-height:410px;overflow:hidden;border-radius:9px;border:1px solid #deded4;background:repeating-conic-gradient(#eeede6 0% 25%,#f6f5f0 0% 50%) 50%/24px 24px}
+.tryon-stage [hidden]{display:none!important}
+.tryon-placeholder{width:100%;min-height:410px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;background:#f7f5efb8;gap:13px}
+.tryon-placeholder .tryon-photo-icon{display:grid;place-items:center;border:1px solid #dcd4c2;border-radius:20px;background:#f1ece0;width:68px;height:68px;color:#8e794d}
+.tryon-photo-icon .icon{width:32px;height:32px}
+.tryon-placeholder h2{font-size:33px}
+.tryon-placeholder p{max-width:380px;color:#57645b}
+.tryon-upload{margin:0!important;display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-size:14px}
+.tryon-upload.secondary{border:1px solid var(--line);padding:10px 17px;border-radius:5px;background:#fff;color:var(--ink);font-weight:600}
+.tryon-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
+.tryon-stage-panel:focus-within .tryon-stage{border-color:#b39a66}
+#tryon-canvas{display:block;max-width:100%;max-height:76vh;width:auto;height:auto;object-fit:contain;touch-action:none;cursor:grab;background:#f8f7f2}
+#tryon-canvas:active{cursor:grabbing}
+.tryon-stage-badge{position:absolute;bottom:12px;left:12px;padding:5px 10px;line-height:1.2;background:#18251fe8;pointer-events:none;color:white;font-size:12px;border-radius:20px}
+.tryon-stage-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.tryon-toggle{display:inline-flex;border:1px solid #dddcd2;padding:3px;border-radius:7px;background:#f5f4ed;gap:3px}
+.tryon-toggle button{font-size:13px;padding:7px 11px;border-radius:4px;font-weight:600;color:#596159}
+.tryon-toggle .tryon-toggle-on{background:#284638;color:#fff}
+.tryon-status{font-size:13px;color:#607565;min-height:20px}
+.tryon-privacy{display:flex;align-items:flex-start;gap:9px;border-radius:8px;padding:11px 12px;background:#edf4eb;color:#3b5e45;font-size:13px;line-height:1.45}
+.tryon-privacy .icon{margin-top:1px}
+.tryon-controls{display:flex;flex-direction:column;gap:16px;min-width:0}
+.tryon-controls .panel>h3{margin:13px 0 10px}
+.tryon-selected{display:flex;gap:14px;padding:16px 0;align-items:center}
+.tryon-selected .photo{height:100px;width:86px;border-radius:6px;flex-shrink:0}
+.tryon-selected h3{margin:0 0 4px!important;font-size:17px}
+.tryon-selected strong{display:block;margin-top:8px;color:#284638}
+.tryon-items{display:flex;flex-direction:column;gap:7px;max-height:250px;overflow:auto}
+.tryon-item{display:flex;align-items:center;text-align:left;width:100%;padding:7px;gap:9px;border:1px solid #e5e3da;border-radius:6px;font-size:13px;font-weight:600}
+.tryon-item:hover{border-color:#b09b6a}
+.tryon-item.active{border-color:#54745b;background:#eff4ec}
+.tryon-item .photo{height:48px;width:43px;flex-shrink:0;border-radius:3px}
+.tryon-item span{flex:1}
+.tryon-item small{display:block;font-size:11px;font-weight:400}
+.tryon-adjust{margin-top:14px}
+.tryon-adjust label{display:flex;align-items:center;justify-content:space-between;margin:0 0 5px;font-size:13px;color:#455448}
+.tryon-adjust output{font-size:12px;font-variant-numeric:tabular-nums;color:#6f7b71}
+.tryon-adjust input[type=range]{display:block;accent-color:#284638;width:100%;border:none;background:transparent;padding:4px 0;margin:0;cursor:pointer}
+.tryon-adjust input:disabled{opacity:.45;cursor:not-allowed}
+.tryon-actions{display:grid;gap:8px;margin-top:20px}
+.tryon-actions button{text-align:center;width:100%}
+.bag-content .cartrow{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}
+.bag-content .cartrow .photo{min-height:75px;height:75px;border-radius:5px}
+.bag-content .cartrow input{width:72px}
+.bag-content .cartrow:last-child{border-bottom:0}
+.cart-tryon-button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #a8b6a7;border-radius:5px;background:#eef3eb;color:#284638;font-size:12px;font-weight:700;margin-top:8px}
+.cart-tryon-button .icon{width:15px;height:15px}
+.cart-tryon-button:hover{background:#284638;color:#fff}
+.cart-remove{display:inline-block;margin-left:9px}
+.bag-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,0.8fr);gap:18px}
+.bag-summary{display:flex;flex-direction:column;gap:12px}
+.bag-summary .primary{width:100%}
+.bag-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:42px 20px;gap:12px}
+.bag-empty .icon{width:36px;height:36px;color:#a98a50}
+@media(max-width:1050px){.tryon-layout,.bag-grid{grid-template-columns:1fr}.tryon-controls{display:grid;grid-template-columns:1fr 1fr}.tryon-controls>.note{grid-column:1/-1}.tryon-stage{max-height:83vh}.tryon-stage-panel{padding:18px}}
+@media(max-width:640px){.tryon-promo{grid-template-columns:1fr;min-height:0;padding:20px}.tryon-promo-visual{display:none}.tryon-controls{display:flex}.tryon-stage{min-height:300px}.tryon-placeholder{min-height:300px;padding:25px 12px}.tryon-placeholder h2{font-size:28px}.tryon-stage-panel{padding:13px}.tryon-mode{font-size:10px;padding:5px 7px}.tryon-stage-head h3{font-size:16px}#tryon-canvas{max-height:72vh}.tryon-stage-actions{gap:6px}.tryon-toggle button{padding:7px 9px}.tryon-upload.secondary{padding:8px 10px;font-size:12px}.bag-content .cartrow{grid-template-columns:53px minmax(0,1fr) 58px;gap:9px}.bag-content .cartrow .photo{height:65px;min-height:65px}.bag-content .cartrow input{width:58px}.cart-tryon-button{font-size:11px;padding:6px 8px}}

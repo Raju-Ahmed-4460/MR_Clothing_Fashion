@@ -1,0 +1,69 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="AUVRIVA premium fashion and commerce prototype">
+    <meta name="theme-color" content="#111111">
+
+    <title>AUVRIVA — Fashion Beyond Trends</title>
+
+    <!-- Main Stylesheets -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/tryon.css' %}">
+
+    <!-- Django Static URL for JavaScript Assets -->
+    <script>
+        window.AUVRIVA_STATIC_URL = "{% static '' %}";
+    </script>
+</head>
+
+<body>
+
+    <!-- Main Application -->
+    <div id="app"></div>
+
+    <!-- Modal Container -->
+    <div id="modal" class="modal" hidden></div>
+
+    <!-- Notification Container -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Application Data -->
+    <script src="{% static 'js/data.js' %}"></script>
+
+    <!-- Shared Functions -->
+    <script src="{% static 'js/shared.js' %}"></script>
+
+    <!-- Storefront -->
+    <script src="{% static 'js/storefront.js' %}"></script>
+
+    <!-- Cart -->
+    <script src="{% static 'js/cart.js' %}"></script>
+
+    <!-- Orders -->
+    <script src="{% static 'js/orders.js' %}"></script>
+
+    <!-- Customer Dashboard -->
+    <script src="{% static 'js/customer-dashboard.js' %}"></script>
+
+    <!-- Staff Dashboard -->
+    <script src="{% static 'js/staff-shared.js' %}"></script>
+
+    <!-- Admin Dashboard -->
+    <script src="{% static 'js/admin-dashboard.js' %}"></script>
+
+    <!-- Manager Dashboard -->
+    <script src="{% static 'js/manager-dashboard.js' %}"></script>
+
+    <!-- Virtual Try-On -->
+    <script src="{% static 'js/tryon.js' %}"></script>
+
+    <!-- Main Application Router -->
+    <script src="{% static 'js/app.js' %}"></script>
+
+</body>
+</html>
